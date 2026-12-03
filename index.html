@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Backrooms Portfolio — Captain Clark</title>
+  <meta name="description" content="A 3D portfolio set in the backrooms. Captain Clark guides you from room to room." />
+  <link rel="stylesheet" href="css/style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="fx-vignette"></div>
+  <div class="fx-scanlines"></div>
+  <div class="fx-grain"></div>
+
+  <!-- Loading -->
+  <section id="loader" aria-live="polite">
+    <div class="loader-box">
+      <p class="loader-kicker">NO-CLIPPING OUT OF REALITY…</p>
+      <h1 class="loader-title">LEVEL 0</h1>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p id="loader-text" class="loader-text">0%</p>
+      <button id="enter-btn" class="enter-btn" hidden>Enter the backrooms</button>
+      <p class="loader-hint">Captain Clark will be your guide.</p>
+    </div>
+  </section>
+
+  <!-- HUD -->
+  <header class="hud-top">
+    <div class="brand">
+      <span class="brand-kicker">THE BACKROOMS OF</span>
+      <span class="brand-name" id="brand-name">Your Name</span>
+      <span class="brand-role" id="brand-role">Creative Developer</span>
+    </div>
+    <div class="rec"><span class="rec-dot"></span>REC <span id="clock">00:00:00</span></div>
+  </header>
+
+  <nav class="menu" aria-label="Portfolio sections">
+    <p class="menu-title">▸ WHERE TO, CAPTAIN?</p>
+    <ul id="menu-list"></ul>
+    <button class="menu-item menu-home" id="home-btn" type="button"><span class="menu-num">↺</span>Back to the lift</button>
+  </nav>
+
+  <div id="bubble" class="bubble" hidden><span id="bubble-text"></span></div>
+
+  <div class="hud-bottom">
+    <button id="skip-btn" class="pill" type="button" hidden>Skip walk ⏭</button>
+    <button id="read-btn" class="pill" type="button" hidden>Read as text</button>
+    <label class="pill slider" title="Brightness of the fluorescent lights">
+      <span>💡</span>
+      <input id="bright" type="range" min="0.9" max="2.4" step="0.05" value="1.75" aria-label="Light brightness" />
+    </label>
+    <button id="sound-btn" class="pill" type="button" aria-pressed="false">🔇 Hum</button>
+  </div>
+
+  <p class="credits">"Backrooms Another Level" by <a href="https://sketchfab.com/3d-models/backrooms-another-level-429f3c9ea8024f5e9bb78f6649c7bd26" target="_blank" rel="noopener">Huuxloc</a>, <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Built with three.js</p>
+
+  <canvas id="minimap" width="220" height="220" aria-label="Map of the level"></canvas>
+
+  <!-- Readable text version of the current wall -->
+  <dialog id="reader">
+    <button class="reader-close" id="reader-close" type="button" aria-label="Close">✕</button>
+    <div id="reader-body"></div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
